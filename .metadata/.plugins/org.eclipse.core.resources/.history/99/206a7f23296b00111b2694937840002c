@@ -1,0 +1,8 @@
+package com.studentrest.demo.service;
+
+import com.studentrest.demo.dto.StudentDto;
+
+public interface StudentService {
+
+	public StudentDto addStudent(StudentDto studentDto);
+}

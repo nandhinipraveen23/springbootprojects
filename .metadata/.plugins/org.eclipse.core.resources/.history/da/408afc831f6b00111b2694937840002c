@@ -1,0 +1,9 @@
+package com.studentrest.demo.entities;
+
+public class Student {
+
+	Integer roll;
+	String name;
+	String email;
+	String password;
+}

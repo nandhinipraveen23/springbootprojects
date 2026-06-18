@@ -1,0 +1,5 @@
+package com.studentrest.demo.dto;
+
+public class ResponseMsg {
+
+}

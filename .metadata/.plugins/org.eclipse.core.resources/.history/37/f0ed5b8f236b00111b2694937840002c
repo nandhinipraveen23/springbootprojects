@@ -1,0 +1,28 @@
+package com.studentrest.demo.serviceimplementation;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.studentrest.demo.dto.StudentDto;
+import com.studentrest.demo.entities.Student;
+import com.studentrest.demo.repository.StudentRepository;
+import com.studentrest.demo.service.StudentService;
+
+public class StudentServiceImplementation implements StudentService {
+	@Autowired
+	StudentRepository studentRepository;
+	
+	@Override
+	public StudentDto addStudent(StudentDto studentDto) {
+
+		Student s = new Student(); 
+		s.setName(studentDto.getName());
+		s.setEmail(studentDto.getEmail());
+		s.setPassword(studentDto.getPassword());
+		
+	Student res=	studentRepository.save(s);// 1,nandhini,nan@gmail.com,123
+	studentDto.setRoll(res.getRoll());
+	
+	return studentDto;
+	}
+
+}

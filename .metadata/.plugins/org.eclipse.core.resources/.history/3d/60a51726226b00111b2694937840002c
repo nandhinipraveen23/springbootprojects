@@ -1,0 +1,19 @@
+package com.studentrest.demo.serviceimplementation;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.studentrest.demo.dto.StudentDto;
+import com.studentrest.demo.repository.StudentRepository;
+import com.studentrest.demo.service.StudentService;
+
+public class StudentServiceImplementation implements StudentService {
+	@Autowired
+	StudentRepository studentRepository;
+	
+	@Override
+	public StudentDto addStudent(StudentDto studentDto) {
+		 
+		return null;
+	}
+
+}
