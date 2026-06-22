@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.studentrest.demo.dto.StudentDto;
+import com.studentrest.demo.dto.StudentLoginDto;
 import com.studentrest.demo.entities.Student;
 import com.studentrest.demo.repository.StudentRepository;
 import com.studentrest.demo.service.StudentService;
@@ -107,6 +108,21 @@ public class StudentServiceImplementation implements StudentService {
 		sdto.setEmail(stu.getEmail());
 		sdto.setPassword(stu.getPassword());
 		return sdto;
+	}
+
+	@Override
+	public void deleteStuByRoll(Integer roll) throws Exception {
+		Student oldStu= studentRepository.findById(roll)
+				.orElseThrow(()-> new Exception("Stu not found to delete"));
+		studentRepository.delete(oldStu);
+	}
+
+	@Override
+	public void login(StudentLoginDto studentLoginDto) throws Exception {
+
+	 	studentRepository.checkLogin(studentLoginDto.getEmail(), studentLoginDto.getPassword())
+			.orElseThrow(()->new Exception("Invalid email or password"));
+		
 	}
 
 }

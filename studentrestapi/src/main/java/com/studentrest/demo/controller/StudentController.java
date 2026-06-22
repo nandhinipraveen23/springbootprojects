@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.studentrest.demo.dto.ResponseMsg;
 import com.studentrest.demo.dto.StudentDto;
+import com.studentrest.demo.dto.StudentLoginDto;
 import com.studentrest.demo.service.StudentService;
 
 @RestController
@@ -66,5 +68,36 @@ public class StudentController {
 	
 		
 	}
+	
+	
+	@DeleteMapping("/delstudent/{roll}")
+	public ResponseEntity<?> removeStuByRoll(@PathVariable   Integer roll) throws Exception
+	{
+		try {
+	 	 studentService.deleteStuByRoll(roll);
+	return  ResponseEntity.ok(new ResponseMsg("Successfully Deleted"));
+		}
+		catch(Exception e)
+		{
+			return ResponseEntity.badRequest().body(new ResponseMsg(e.getMessage()));
+		}
+	
+		
+	}
+	
+	@PostMapping("/signin")
+	public ResponseEntity<?> stulogin(@RequestBody StudentLoginDto studentLoginDto) throws Exception {
+		{
+			try {
+					studentService.login(studentLoginDto);
+					return  ResponseEntity.ok(new ResponseMsg("Login Successfull"));
+			}
+			catch(Exception e)
+			{
+				return ResponseEntity.badRequest().body(new ResponseMsg(e.getMessage()));
+			}
+		}
+			
+		}
 
 }
