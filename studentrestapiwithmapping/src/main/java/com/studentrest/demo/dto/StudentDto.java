@@ -27,6 +27,12 @@ public class StudentDto {
 		super();
 	}
 
+	@Override
+	public String toString() {
+		return "StudentDto [roll=" + roll + ", name=" + name + ", email=" + email + ", password=" + password
+				+ ", courses=" + courses + "]";
+	}
+
 	public StudentDto(Integer roll, String name, String email, String password, List<CourseDto> courses) {
 		super();
 		this.roll = roll;

@@ -1,7 +1,0 @@
-package com.studentrest.demo.serviceimplementation;
-
-import com.studentrest.demo.service.StudentService;
-
-public class StudentServiceImplementation implements StudentService {
-
-}

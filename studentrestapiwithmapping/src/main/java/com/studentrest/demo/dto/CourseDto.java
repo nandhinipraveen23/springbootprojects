@@ -22,6 +22,10 @@ public class CourseDto {
 		public void setCoursename(String coursename) {
 			this.coursename = coursename;
 		}
+		@Override
+		public String toString() {
+			return "CourseDto [courseid=" + courseid + ", coursename=" + coursename + "]";
+		}
 		
 		
 }

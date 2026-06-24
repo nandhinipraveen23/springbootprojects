@@ -29,6 +29,7 @@ public class StudentController {
 	public ResponseEntity<StudentDto>  insertStu(@RequestBody StudentDto studentDto)
 	{ 
 		StudentDto sdto= studentService.addStudent(studentDto);
+		System.out.println("im from controller : "+sdto);
 		return new ResponseEntity<StudentDto>(sdto,HttpStatus.CREATED);
 	}
 	
@@ -50,7 +51,10 @@ public class StudentController {
 	@GetMapping("/allstu")
 	public ResponseEntity<List<StudentDto>> viewAllStudents()
 	{
+	
 		List<StudentDto> allStuDto= studentService.listAllStudent();
+		
+		System.out.println("from the controll "+ allStuDto);
 		return new ResponseEntity<List<StudentDto>>(allStuDto,HttpStatus.OK);
 	}
 	

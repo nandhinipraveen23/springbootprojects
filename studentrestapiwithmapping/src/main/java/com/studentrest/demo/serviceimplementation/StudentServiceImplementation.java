@@ -27,9 +27,6 @@ public class StudentServiceImplementation implements StudentService {
 		s.setEmail(studentDto.getEmail());
 		s.setPassword(studentDto.getPassword());
 		
-		// List<CourseDto> studentDto.getCourses()
-		// harika java ,python dto
-		
 		List<Course> courseList  = new ArrayList();
 		
 		for (CourseDto courseDt  : studentDto.getCourses() )  
@@ -39,12 +36,12 @@ public class StudentServiceImplementation implements StudentService {
 			c.setCoursename(courseDt.getCoursename());
 			courseList.add(c);
 		}
-		
+		 
 		s.setCourses(courseList);
 		
 	Student res=studentRepository.save(s);// 1,nandhini,nan@gmail.com,123
 	studentDto.setRoll(res.getRoll());
-	
+	 
 	return studentDto;
 	}
 
@@ -53,6 +50,7 @@ public class StudentServiceImplementation implements StudentService {
 
 
 	List<Student> allStudents=	studentRepository.findAll();
+	System.out.println("allstu ent: "+ allStudents);
 	//1 gupta 2 empty 3 harika entities
 	
 	List<StudentDto> allStudentDto= new ArrayList<>();
@@ -73,13 +71,14 @@ public class StudentServiceImplementation implements StudentService {
 			c.setCoursename(course.getCoursename());
 			courseDtoList.add(c);
 		}
-		
 		 
 		sdto.setCourses(courseDtoList);
+		allStudentDto.add(sdto);
+	 
 	
 	}
 	
-	
+	System.out.println("allStudentDto: "+allStudentDto);
 		return allStudentDto;
 	}
 

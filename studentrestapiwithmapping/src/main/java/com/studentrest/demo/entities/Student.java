@@ -25,7 +25,7 @@ public class Student {
 	String password;
 	
 	@OneToMany(cascade = CascadeType.ALL)
-	@JoinColumn(name="rollnumber")
+	@JoinColumn(name="stuid")
 	List<Course> courses;
 
 	public Student() {
@@ -79,6 +79,12 @@ public class Student {
 
 	public void setCourses(List<Course> courses) {
 		this.courses = courses;
+	}
+
+	@Override
+	public String toString() {
+		return "Student [roll=" + roll + ", name=" + name + ", email=" + email + ", password=" + password + ", courses="
+				+ courses + "]";
 	} 
 	
 	
