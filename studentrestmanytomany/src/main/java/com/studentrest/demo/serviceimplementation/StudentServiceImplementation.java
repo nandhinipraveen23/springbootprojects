@@ -35,15 +35,11 @@ public class StudentServiceImplementation implements StudentService {
 		{
 			Course  existingcourse= courseRepository.getBycoursename(courseDt.getCoursename()) 
 					.orElse(null);
-			// id1  , namejava
+			 
 			if(existingcourse!=null)
 			{
 				courseList.add(existingcourse);
 			}
-			
-			
-			
-			//1 , java
 			
 			
 			else {
@@ -52,11 +48,13 @@ public class StudentServiceImplementation implements StudentService {
 			//newCourse.setCourseid(courseDt.getCourseid());
 			newCourse.setCoursename(courseDt.getCoursename());
 			courseList.add(newCourse);
-		}}
+		}
+			}
 		 
 		s.setCourses(courseList);
 		
 	Student res=studentRepository.save(s);// 1,nandhini,nan@gmail.com,123
+	// studentDto.
 	studentDto.setRoll(res.getRoll());
 	 
 	return studentDto;
@@ -134,35 +132,50 @@ public class StudentServiceImplementation implements StudentService {
 	public StudentDto editStudent(StudentDto studentDto)throws Exception {
 		Student oldStu= studentRepository.findById(studentDto.getRoll())
 				.orElseThrow(()-> new Exception("Stu not found"));
-		// 3, name,email,pass 
-		//only the email 
-		/*
-		 *  "roll": 3,
-        "name": "harika",
-        "email": "harik@gmail.com",
-        "password": "1111" => 4444
-		 */
 	
+	//1,rasheed,rasheedgmai.,222 java,python
 		if(studentDto.getName()!=null) 
 		{
 			oldStu.setName(studentDto.getName()); // newname
 			
 		}
-		 
+		 //rasheedmd
 		if(studentDto.getEmail()!=null)
 		{
 			oldStu.setEmail(studentDto.getEmail());// email
 			
-		}
-		 //4444
+		}  //rasheedmd@gma
 		if(studentDto.getPassword()!=null)
 		{
 			oldStu.setPassword(studentDto.getPassword());
 			
+		}//111
+		 
+		 
+		if(studentDto.getCourses()!=null && !studentDto.getCourses().isEmpty())
+		{
+			
+			
+			 List<Course> updateCourseList = new ArrayList<>();
+			 
+			 for (CourseDto courseDto  : studentDto.getCourses())
+			 {
+				 
+	Course course = courseRepository.getBycoursename(courseDto.getCoursename())
+	.orElseGet(()->{
+					Course newCourse = new Course();
+					newCourse.setCourseid(courseDto.getCourseid());
+					newCourse.setCoursename(courseDto.getCoursename());
+					return newCourse;
+					
+			 });
+				updateCourseList.add(course) ;
+			 }
+			 
+			 oldStu.setCourses(updateCourseList);
 		}
-		 
-		 
-	 
+		
+
 		 
 	Student stu= studentRepository.save(oldStu); 
 	 
@@ -171,6 +184,17 @@ public class StudentServiceImplementation implements StudentService {
 		sdto.setName(stu.getName());
 		sdto.setEmail(stu.getEmail());
 		sdto.setPassword(stu.getPassword());
+		
+		List<CourseDto> cdto = new ArrayList<>();
+		for(Course c : stu.getCourses())
+		{
+			CourseDto courseDt = new CourseDto();
+			courseDt.setCourseid(c.getCourseid());
+			courseDt.setCoursename(c.getCoursename());
+			cdto.add(courseDt);
+		}
+		sdto.setCourses(cdto);
+		
 		return sdto;
 	}
 
