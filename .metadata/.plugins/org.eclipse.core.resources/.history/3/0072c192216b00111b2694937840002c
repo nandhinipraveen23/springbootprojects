@@ -1,5 +1,0 @@
-package com.studentrest.demo.service;
-
-public interface StudentService {
-
-}

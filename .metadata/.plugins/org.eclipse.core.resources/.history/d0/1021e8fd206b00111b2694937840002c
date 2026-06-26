@@ -1,5 +1,0 @@
-package com.studentrest.demo.repository;
-
-public interface StudentRepository {
-
-}

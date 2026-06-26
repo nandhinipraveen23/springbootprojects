@@ -1,9 +1,0 @@
-package com.studentrest.demo.repository;
-
-import org.springframework.data.jpa.repository.JpaRepository;
-
-import com.studentrest.demo.entities.Student;
-
-public interface StudentRepository extends JpaRepository<Student, Integer> {
-
-}
